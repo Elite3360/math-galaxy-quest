@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Galaxy Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="star-matrix"></div>
+  <div class="aurora-band"></div>
+  <div class="aurora-band two"></div>
+  <div class="nebula-cloud"></div>
+  <div class="plasma-sheets"></div>
+  <div class="grid-floor"></div>
+  <div class="orbit-web"></div>
+  <div class="pulse-halo"></div>
+  <div class="comet-rain"></div>
+  <div class="light-ring"></div>
+  <div class="flare flare-1"></div>
+  <div class="flare flare-2"></div>
+  <div class="constellation-glow"></div>
+  <div class="planet-core"></div>
+  <div class="starlanes"></div>
+  <div class="holo-grid"></div>
+  <div class="meteor-burst"></div>
+  <div class="ion-streams"></div>
+  <div class="data-stream"></div>
+  <div class="satellite-orbit"></div>
+  <div class="warp-sparks"></div>
+  <div class="magnetic-field"></div>
+  <div class="prism-shards"></div>
+  <div class="horizon-glow"></div>
+  <div class="energy-rings"></div>
+  <div class="signal-beacons"></div>
+  <div class="laser-grid"></div>
+  <div class="particle-field"></div>
+  <div class="aurora-veil"></div>
+  <div id="energyWave" class="energy-wave" aria-hidden="true"></div>
+  <div class="vignette"></div>
+  <div class="scan-film"></div>
+  <div id="powerSurge" class="power-surge" aria-hidden="true"></div>
+  <div id="dangerOverlay" class="danger-overlay" aria-hidden="true"></div>
+  <div id="gravityWave" class="gravity-wave" aria-hidden="true"></div>
+  <div class="scan-field" aria-hidden="true"></div>
+  <div id="launchOverlay" class="launch-overlay" aria-hidden="true">
+    <div class="launch-core">
+      <strong>Launch Sequence</strong>
+      <div class="launch-bar"><span></span></div>
+      <p>Engines primed · Deploying mission</p>
+    </div>
+  </div>
+  <div id="achievementToast" class="achievement-toast" role="status" aria-live="polite">
+    <div class="achievement-icon">🏆</div>
+    <div>
+      <strong id="achievementTitle">Achievement Unlocked!</strong>
+      <p id="achievementText">First victory!</p>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <div class="notch"></div>
+    <main class="app">
+    <header class="app-header">
+      <div class="logo">MGQ</div>
+      <div>
+        <h1>Math Galaxy Quest</h1>
+        <p>10 questions · Level up your brain</p>
+      </div>
+      <div class="profile-chip">
+        <span id="pilotAvatarDisplay" class="pilot-avatar-display">🧑‍🚀</span>
+        <div>
+          <strong id="pilotName">Cadet Nova</strong>
+          <small id="pilotTitle">Explorer</small>
+        </div>
+      </div>
+      <div class="rank-pill">Elite Cadet</div>
+      <div class="header-actions">
+        <div id="saveBadge" class="save-badge" aria-live="polite"></div>
+        <button id="themeToggle" class="chip">Theme: Nebula</button>
+        <button id="cinematicToggle" class="chip">Cinematic: Off</button>
+        <button id="fxToggle" class="chip">FX: High</button>
+        <button id="soundToggle" class="chip">Sound: On</button>
+        <button id="soundscapeToggle" class="chip">Soundscape: Calm</button>
+        <button id="powerToggle" class="chip">Power Mode: Off</button>
+        <button id="hudToggle" class="chip">HUD: Pulse</button>
+      </div>
+    </header>
+
+    <section id="startScreen" class="screen active">
+      <div class="card">
+        <div class="launchpad">
+          <div class="pilot-card">
+            <div class="pilot-avatar pilot-avatar-display">🧑‍🚀</div>
+            <div>
+              <h2>Pilot Status</h2>
+              <p class="muted">All systems green · Ready for launch</p>
+              <div class="pilot-tags">
+                <span>Cadet</span>
+                <span>Quick Thinker</span>
+                <span>Streak Hunter</span>
+              </div>
+            </div>
+          </div>
+          <div class="challenge-card">
+            <h3>Daily Challenge</h3>
+            <p>Hit a 5-streak and keep accuracy above 80%.</p>
+            <div class="challenge-meter"><div class="challenge-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hero-splash">
+          <div class="hero-panel">
+            <h2>Mission Overview</h2>
+            <p class="muted">Track your best runs, accuracy, and streak energy.</p>
+            <div class="hero-metrics">
+              <div><span>Best Accuracy</span><strong id="bestAccuracy">--</strong></div>
+              <div><span>Last Accuracy</span><strong id="lastAccuracy">--</strong></div>
+              <div><span>Best Streak</span><strong id="bestStreakStart">--</strong></div>
+            </div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+          </div>
+          <div class="hero-panel quick">
+            <h3>Quick Boosts</h3>
+            <p class="muted">Pulse the HUD with themed energy.</p>
+            <div class="boost-list">
+              <button class="boost-btn" data-boost="focus">Focus Pulse</button>
+              <button class="boost-btn" data-boost="calm">Calm Field</button>
+              <button class="boost-btn" data-boost="ignite">Ignite</button>
+            </div>
+            <small class="muted">Boosts are cosmetic and can be stacked.</small>
+          </div>
+        </div>
+
+        <div class="mission-console">
+          <div class="console-card">
+            <h3>Mission Control</h3>
+            <p class="muted">Select a level, lock your focus, and deploy.</p>
+            <div class="console-badges">
+              <span>Hyper Focus</span>
+              <span>Streak Sync</span>
+              <span>Precision Mode</span>
+            </div>
+          </div>
+          <div class="console-card map">
+            <h3>Galaxy Map</h3>
+            <p class="muted">Your route lights up with every correct answer.</p>
+            <div class="map-grid">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="console-card audio">
+            <h3>Soundscape</h3>
+            <p class="muted">Synth beeps, reactor pulses, and warp alerts.</p>
+            <div class="sound-dots">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-deck">
+          <div class="deck-card">
+            <h3>Signal Room</h3>
+            <p class="muted">Live fleet updates and mission locks.</p>
+            <div class="signal-grid">
+              <div><span>Beacon</span><strong>Online</strong></div>
+              <div><span>Relay</span><strong>Stable</strong></div>
+              <div><span>Drive</span><strong>Charged</strong></div>
+            </div>
+          </div>
+          <div class="deck-card arc">
+            <h3>Upgrade Bay</h3>
+            <p class="muted">Select a boost style before launch.</p>
+            <div class="deck-actions">
+              <button class="deck-btn" data-pulse="nova">Nova Pulse</button>
+              <button class="deck-btn" data-pulse="ion">Ion Flash</button>
+              <button class="deck-btn" data-pulse="flare">Solar Flare</button>
+            </div>
+          </div>
+          <div class="deck-card crew">
+            <h3>Crew Comms</h3>
+            <ul>
+              <li>Navigator: routes synced.</li>
+              <li>Engineer: reactors stable.</li>
+              <li>AI Core: ready to assist.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-timeline">
+          <div class="timeline-card">
+            <h3>Mission Timeline</h3>
+            <ol>
+              <li><span>Boot</span><strong>Systems online</strong></li>
+              <li><span>Drill</span><strong>10 questions ahead</strong></li>
+              <li><span>Warp</span><strong>Hit a 5 streak</strong></li>
+              <li><span>Dock</span><strong>Review score + stats</strong></li>
+            </ol>
+          </div>
+          <div class="timeline-card intel">
+            <h3>Intel Feed</h3>
+            <p class="muted">Live HUD updates, boosted visuals, and adaptive sound.</p>
+            <div class="intel-tags">
+              <span>Realtime HUD</span>
+              <span>Adaptive FX</span>
+              <span>New animations</span>
+            </div>
+            <div class="intel-wave" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="mission-lab">
+          <div class="lab-card">
+            <h3>Mission Lab</h3>
+            <p class="muted">Activate bonuses before launch.</p>
+            <div class="lab-tags">
+              <span>Streak Amplifier</span>
+              <span>Focus Shield</span>
+              <span>Warp Boost</span>
+            </div>
+            <div class="lab-bar"><span></span></div>
+          </div>
+          <div class="lab-card modules">
+            <h4>Training Modules</h4>
+            <div class="module-grid">
+              <div class="module"><strong>Rapid Recall</strong><small>2x XP</small></div>
+              <div class="module"><strong>Zen Drive</strong><small>Lower stress</small></div>
+              <div class="module"><strong>Hyper Focus</strong><small>Sharper aim</small></div>
+            </div>
+          </div>
+          <div class="lab-card rewards">
+            <h4>Rewards Locker</h4>
+            <p class="muted">New skins unlock after 7+ score.</p>
+            <div class="reward-track">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avatar-select">
+          <h3>Choose Pilot Avatar</h3>
+          <p class="muted">Pick your crew icon — it follows you through the mission.</p>
+          <div class="avatar-grid" id="avatarGrid">
+            <button class="avatar-btn" data-avatar="🧑‍🚀">🧑‍🚀</button>
+            <button class="avatar-btn" data-avatar="👩‍🚀">👩‍🚀</button>
+            <button class="avatar-btn" data-avatar="🧑‍🔬">🧑‍🔬</button>
+            <button class="avatar-btn" data-avatar="🛰️">🛰️</button>
+            <button class="avatar-btn" data-avatar="🚀">🚀</button>
+            <button class="avatar-btn" data-avatar="🌌">🌌</button>
+          </div>
+        </div>
+
+        <div class="profile-editor">
+          <h3>Pilot Profile</h3>
+          <p class="muted">Customize your name and title for the mission HUD.</p>
+          <div class="profile-fields">
+            <label>
+              <span>Pilot Name</span>
+              <input id="pilotNameInput" type="text" maxlength="16" placeholder="Cadet Nova" />
+            </label>
+            <label>
+              <span>Pilot Title</span>
+              <input id="pilotTitleInput" type="text" maxlength="18" placeholder="Explorer" />
+            </label>
+          </div>
+        </div>
+
+        <h2>Choose Level</h2>
+        <div class="levels">
+          <button class="level-btn selected" data-level="0">Level 0<br><span>No timer</span></button>
+          <button class="level-btn" data-level="1">Level 1<br><span>20s per Q</span></button>
+          <button class="level-btn" data-level="2">Level 2<br><span>10s per Q</span></button>
+        </div>
+        <div class="mission">
+          <h3>Mission Briefing</h3>
+          <ul>
+            <li>Answer 10 questions to finish the quest.</li>
+            <li>Build streaks to charge your reactor.</li>
+            <li>Level 1 & 2 have timers — keep an eye on the countdown.</li>
+          </ul>
+        </div>
+        <div class="stats">
+          <div><span class="muted">Last score</span><strong id="lastScore">--</strong></div>
+          <div><span class="muted">Best score</span><strong id="bestScoreStart">--</strong></div>
+          <div><span class="muted">Last played</span><strong id="lastPlayed">--</strong></div>
+          <div><span class="muted">Last level</span><strong id="lastLevel">--</strong></div>
+        </div>
+        <button id="startBtn" class="primary">Start Game</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="hud">
+        <div class="pill">Question <span id="qIndex">1</span>/10</div>
+        <div class="pill">Score: <span id="score">0</span></div>
+        <div class="pill">Streak: <span id="streak">0</span></div>
+        <div class="pill">Accuracy: <span id="accuracy">0</span>%</div>
+        <div class="pill" id="timerBox">⏱ <span id="timer">--</span>s</div>
+      </div>
+      <div class="boost">
+        <span>Reactor Charge</span>
+        <div class="boost-track"><div id="boostBar"></div></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <div class="command-row">
+        <div class="command-card">
+          <h4>XP Flow</h4>
+          <div class="meter"><div id="xpMeter" class="meter-fill"></div></div>
+        </div>
+        <div class="command-card">
+          <h4>Focus</h4>
+          <div class="meter focus"><div id="focusMeter" class="meter-fill"></div></div>
+        </div>
+        <div class="command-card">
+          <h4>Rank</h4>
+          <div id="rankLabel" class="rank-label">Rookie</div>
+        </div>
+      </div>
+
+      <div class="nav-strip">
+        <div class="nav-card">
+          <h4>Fuel Flow</h4>
+          <div class="nav-bar"><div id="fuelGauge" class="nav-fill"></div></div>
+        </div>
+        <div class="nav-card">
+          <h4>Signal Strength</h4>
+          <div class="nav-bar signal"><div id="signalStrength" class="nav-fill"></div></div>
+        </div>
+        <div class="nav-card">
+          <h4>Nav Status</h4>
+          <div id="navStatus" class="nav-status">Calibrating</div>
+        </div>
+      </div>
+
+      <div class="telemetry-row">
+        <div class="telemetry-card">
+          <h4>Quantum Radar</h4>
+          <div class="radar-disk" aria-hidden="true"></div>
+          <small class="muted">Targets lock with streaks.</small>
+        </div>
+        <div class="telemetry-card">
+          <h4>Pulse Engines</h4>
+          <div class="pulse-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <small class="muted">Energy rises as you score.</small>
+        </div>
+        <div class="telemetry-card">
+          <h4>Warp Speed</h4>
+          <div class="warp-dial">
+            <div id="warpNeedle" class="warp-needle"></div>
+          </div>
+          <small class="muted">Push streaks to max the dial.</small>
+        </div>
+        <div class="telemetry-card">
+          <h4>HUD Sync</h4>
+          <div class="sync-chip" id="syncChip">Synchronizing...</div>
+          <small class="muted">Adaptive FX running.</small>
+        </div>
+      </div>
+
+      <div class="reaction-wheel">
+        <div>
+          <h4>Reaction Wheel</h4>
+          <p class="muted">Trigger instant visual pulses.</p>
+        </div>
+        <div class="reaction-buttons">
+          <button class="pulse-btn" data-pulse="nova">Nova</button>
+          <button class="pulse-btn" data-pulse="ion">Ion</button>
+          <button class="pulse-btn" data-pulse="flare">Flare</button>
+        </div>
+      </div>
+
+      <div class="alert-feed" id="alertFeed">
+        <h4>Alert Feed</h4>
+        <ul>
+          <li>Awaiting launch commands...</li>
+        </ul>
+      </div>
+
+      <div class="status-deck">
+        <div class="panel pilot-panel">
+          <h3>Pilot Core</h3>
+          <div class="pilot-mini">
+            <div class="pilot-avatar pilot-avatar-display">🧑‍🚀</div>
+            <div>
+              <div class="panel-row"><span>Multiplier</span><strong id="comboMultiplier">x1</strong></div>
+              <div class="panel-row"><span>Accuracy</span><strong id="accuracyPanel">0%</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel reactor-panel">
+          <h3>Reactor Core</h3>
+          <div class="reactor">
+            <div id="reactorFill" class="reactor-fill"></div>
+            <div class="reactor-center"></div>
+          </div>
+          <div class="panel-row"><span>Charge</span><strong id="chargeLevel">0%</strong></div>
+        </div>
+        <div class="panel shield-panel">
+          <h3>Shield Dome</h3>
+          <div class="shield">
+            <div id="shieldFill" class="shield-fill"></div>
+          </div>
+          <div class="panel-row"><span>Stability</span><strong id="shieldLevel">0%</strong></div>
+        </div>
+        <div class="panel objectives">
+          <h3>Objectives</h3>
+          <ul>
+            <li><span id="objStreak" class="check">◻</span> Keep the streak alive to boost your combo.</li>
+            <li><span id="objAccuracy" class="check">◻</span> Maintain 80%+ accuracy.</li>
+            <li><span id="objScore" class="check">◻</span> Reach 9/10 for Galaxy Genius!</li>
+          </ul>
+        </div>
+        <div class="panel power-panel">
+          <h3>Power Cells</h3>
+          <div class="power-cells" id="powerCells">
+            <span class="power-cell"></span>
+            <span class="power-cell"></span>
+            <span class="power-cell"></span>
+          </div>
+          <p class="muted">Fill 3 cells for Warp Mode.</p>
+        </div>
+        <div class="panel route-panel">
+          <h3>Galaxy Route</h3>
+          <div class="route-grid" id="routeGrid">
+            <span class="route-node"></span><span class="route-node"></span><span class="route-node"></span><span class="route-node"></span><span class="route-node"></span>
+            <span class="route-node"></span><span class="route-node"></span><span class="route-node"></span><span class="route-node"></span><span class="route-node"></span>
+          </div>
+          <p class="muted">Path lights up with each answer.</p>
+        </div>
+        <div class="panel log-panel">
+          <h3>Mission Log</h3>
+          <ul id="missionLog" class="mission-log">
+            <li>Awaiting first answer...</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="streak-banner" id="streakBanner">Streak x0</div>
+        <div class="op-orbit" id="opOrbit">
+          <span class="op-badge" data-op="+">＋</span>
+          <span class="op-badge" data-op="-">－</span>
+          <span class="op-badge" data-op="×">×</span>
+          <span class="op-badge" data-op="÷">÷</span>
+        </div>
+        <div class="answer-aura" aria-hidden="true"></div>
+        <div class="question" id="question">1 + 1 = ?</div>
+        <input id="answer" type="text" inputmode="numeric" placeholder="Your answer" />
+        <div id="feedback" class="feedback"></div>
+        <div id="statusMessage" class="status-message">Engines ready. Awaiting input.</div>
+        <div class="hint">Press Enter or tap Submit</div>
+        <div class="sparkles" aria-hidden="true"></div>
+      </div>
+      <div class="keypad">
+        <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+        <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+        <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+        <button class="key" data-action="clear">Clear</button>
+        <button class="key">0</button>
+        <button class="key" data-action="back">⌫</button>
+      </div>
+      <button id="submitBtn" class="primary">Submit Answer</button>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="card">
+        <div class="rank-banner">Mission Complete</div>
+        <h2>Great Job!</h2>
+        <div class="score-orb" aria-hidden="true">
+          <div class="orb-core">
+            <span id="scoreOrbValue">0</span>
+            <small>/10</small>
+          </div>
+          <div class="orb-ring"></div>
+          <div class="orbital-badges">
+            <span>🏅</span>
+            <span>✨</span>
+            <span>🪐</span>
+          </div>
+        </div>
+        <div class="constellation" id="constellation">
+          <span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span>
+          <span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span>
+        </div>
+        <p class="muted">Constellation fills with each correct answer.</p>
+        <p>Your score: <strong id="finalScore">0</strong>/10</p>
+        <p class="muted">Best: <strong id="bestScore">0</strong>/10</p>
+        <div id="endBadge" class="badge">🌟 Galaxy Genius!</div>
+        <div class="end-stats">
+          <div>Accuracy: <strong id="endAccuracy">0</strong>%</div>
+          <div>Best Streak: <strong id="endStreak">0</strong></div>
+          <div>Level: <strong id="endLevel">0</strong></div>
+        </div>
+        <div class="achievement-grid">
+          <div class="achievement">
+            <span>⚡</span>
+            <strong>Fast Reflex</strong>
+            <p>Answer 3 in a row</p>
+          </div>
+          <div class="achievement">
+            <span>🛡️</span>
+            <strong>Shielded</strong>
+            <p>Keep accuracy 80%+</p>
+          </div>
+          <div class="achievement">
+            <span>🚀</span>
+            <strong>Hyper Jump</strong>
+            <p>Reach a 5-streak</p>
+          </div>
+        </div>
+        <div class="medal-rack">
+          <div class="medal" id="medalScore">
+            <span>🏆</span>
+            <div>
+              <strong>Galaxy Medal</strong>
+              <small>Score 8+</small>
+            </div>
+          </div>
+          <div class="medal" id="medalAccuracy">
+            <span>🎯</span>
+            <div>
+              <strong>Precision Medal</strong>
+              <small>Accuracy 80%+</small>
+            </div>
+          </div>
+          <div class="medal" id="medalStreak">
+            <span>🔥</span>
+            <div>
+              <strong>Streak Medal</strong>
+              <small>Streak 5+</small>
+            </div>
+          </div>
+        </div>
+        <div class="confetti" aria-hidden="true"></div>
+        <div class="trophy-shelf">
+          <div class="trophy-card">
+            <span>🌠</span>
+            <strong>Streak Lore</strong>
+            <p>Keep combo alive</p>
+          </div>
+          <div class="trophy-card">
+            <span>🛰️</span>
+            <strong>Orbit Sync</strong>
+            <p>Score 7+</p>
+          </div>
+          <div class="trophy-card">
+            <span>🪐</span>
+            <strong>Warp Core</strong>
+            <p>Accuracy 80%</p>
+          </div>
+        </div>
+        <button id="playAgain" class="primary">Play Again</button>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
